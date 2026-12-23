@@ -20,13 +20,22 @@ public class JwtService {
 
     public String generateToken(String email) {
 
+        return generate(email, "user", 3600);
+    }
+
+    public String generateAdminToken() {
+        return generate("owner-admin", "admin", 900);
+    }
+
+    private String generate(String subject, String scope, long lifetime) {
         Instant now = Instant.now();
 
         JwtClaimsSet claims = JwtClaimsSet.builder()
                 .issuer("medimind-ai")
                 .issuedAt(now)
-                .expiresAt(now.plusSeconds(3600))
-                .subject(email)
+                .expiresAt(now.plusSeconds(lifetime))
+                .subject(subject)
+                .claim("scope", scope)
                 .build();
 
         JwsHeader header = JwsHeader

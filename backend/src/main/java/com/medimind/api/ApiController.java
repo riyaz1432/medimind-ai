@@ -1,6 +1,7 @@
 package com.medimind.api;
 
 import com.medimind.report.*;
+import com.medimind.admin.ActivityService;
 import com.medimind.appointment.*;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -32,13 +33,15 @@ public class ApiController {
     private final ReportRepository reports;
     private final AppointmentRepository appointments;
     private final RestClient aiClient;
+    private final ActivityService activity;
 
     public ApiController(
             ReportRepository reports,
             AppointmentRepository appointments,
-            @Value("${ai.service.url}") String aiUrl) {
+            @Value("${ai.service.url}") String aiUrl, ActivityService activity) {
 
         this.reports = reports;
+        this.activity = activity;
         this.appointments = appointments;
 
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
@@ -93,7 +96,7 @@ public class ApiController {
 
     @PostMapping("/reports/analyze")
     public ResponseEntity<?> analyze(
-            @RequestBody Map<String, String> body) {
+            @RequestBody Map<String, String> body, @AuthenticationPrincipal Jwt jwt) {
 
         String text = body.getOrDefault(
                 "reportText", "");
@@ -126,10 +129,12 @@ public class ApiController {
                     .body(new ParameterizedTypeReference<
                             Map<String, Object>>() {});
 
+            activity.record(jwt.getSubject(), "ANALYZE", "SUCCESS", result == null ? null : result.get("category"));
             return ResponseEntity.ok(result);
 
         } catch (Exception ex) {
 
+            activity.record(jwt.getSubject(), "ANALYZE", "FAILED", null);
             logger.error(
                     "AI analysis failed. Exception type: {}",
                     ex.getClass().getSimpleName()
@@ -203,6 +208,7 @@ public class ApiController {
         );
 
         MedicalReport saved = reports.save(report);
+        activity.record(ownerEmail, "SAVE_REPORT", "SUCCESS", null);
 
         return ResponseEntity
                 .status(HttpStatus.CREATED)
@@ -228,6 +234,7 @@ public class ApiController {
         }
 
         reports.delete(report.get());
+        activity.record(ownerEmail, "DELETE_REPORT", "SUCCESS", null);
 
         return ResponseEntity.noContent().build();
     }

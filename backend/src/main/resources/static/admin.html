@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>MediMind AI | Owner console</title>
+<link rel="stylesheet" href="/admin.css"><script src="/admin.js" defer></script></head>
+<body>
+<main id="login">
+  <section class="login-card">
+    <div class="brand"><span class="mark">M</span><span>medimind<span class="accent">.ai</span><small>OWNER CONSOLE</small></span></div>
+    <h1>Administrator sign in</h1>
+    <p>Access is limited to the configured project owner.</p>
+    <form id="login-form">
+      <label for="admin-id">Admin ID</label><input id="admin-id" autocomplete="username" required maxlength="64">
+      <label for="admin-password">Password</label><input id="admin-password" type="password" autocomplete="current-password" required maxlength="128">
+      <button class="primary" id="sign-in" type="submit">Sign in securely</button>
+    </form>
+    <p id="login-status" role="status" class="error"></p>
+    <a href="/">Return to user workspace</a>
+  </section>
+</main>
+<main id="dashboard" hidden>
+  <header class="top"><div class="brand"><span class="mark">M</span><span>medimind<span class="accent">.ai</span><small>OWNER CONSOLE</small></span></div>
+    <div class="header-actions"><span class="private"><i></i> Owner authenticated</span><button id="logout">Sign out</button></div>
+  </header>
+  <div class="content">
+    <div class="hero"><div><h1>Activity overview</h1><p>Account activity and fictional report analysis metadata.</p></div><button class="primary" id="refresh">Refresh</button></div>
+    <p id="dashboard-status" role="status"></p>
+    <section class="metrics" aria-label="Activity totals">
+      <article><span>Registered users</span><strong id="totalUsers">—</strong></article>
+      <article><span>Active in last 15 min</span><strong id="recentlyActive">—</strong></article>
+      <article><span>Successful analyses</span><strong id="analysisSuccess">—</strong></article>
+      <article><span>Failed analyses</span><strong id="analysisFailed">—</strong></article>
+      <article><span>Saved reports</span><strong id="savedReports">—</strong></article>
+    </section>
+    <section class="panel">
+      <div class="panel-top"><div><h2>Registered accounts</h2><p>Last recorded login and activity. Older events are not available.</p></div>
+        <div class="pagination"><button id="users-prev">Previous</button><span id="users-page">—</span><button id="users-next">Next</button></div></div>
+      <div class="table-scroll"><table><thead><tr><th>Account ID</th><th>Name</th><th>Email</th><th>Last login</th><th>Last recorded activity</th></tr></thead><tbody id="user-rows"></tbody></table></div>
+    </section>
+    <section class="panel">
+      <div class="panel-top"><div><h2>Activity log</h2><p>New events recorded after the admin upgrade.</p></div>
+        <div class="controls"><label for="filter">Action</label><select id="filter"><option value="ALL">All events</option><option value="LOGIN">Login</option><option value="REGISTER">Registration</option><option value="ANALYZE">Report analysis</option><option value="SAVE_REPORT">Save report</option><option value="DELETE_REPORT">Delete report</option></select>
+          <div class="pagination"><button id="events-prev">Previous</button><span id="events-page">—</span><button id="events-next">Next</button></div></div></div>
+      <div class="table-scroll"><table><thead><tr><th>Date &amp; time</th><th>Account</th><th>Action</th><th>Demo category</th><th>Status</th></tr></thead><tbody id="event-rows"></tbody></table></div>
+    </section>
+    <footer>Educational demo only. Passwords, access tokens, report text, medical values and uploaded files are not shown. Recent activity is not a live session count.</footer>
+  </div>
+</main>
+</body>
+</html>

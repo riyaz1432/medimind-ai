@@ -199,6 +199,7 @@
         <div className="brand"><div className="brand-mark"><HeartPulse size={22}/></div><div><b>medimind<span>.ai</span></b><small>HEALTH INTELLIGENCE</small></div></div>
         <h1>{registerMode?'Create your account':'Welcome back'}</h1><p>{registerMode?'Create a demo account. Use fictional information.':'Sign in to your educational demo workspace.'}</p>
         {notice && <div className="notice" role="status">{notice}</div>}
+        <p style={{fontSize:12,lineHeight:1.5}}>For this educational demo, the owner can review account activity, timestamps, action types and fictional report categories. Never enter real personal or medical information.</p>
         <form className="appointment-form" onSubmit={registerMode?register:login}>
           {registerMode && <><label htmlFor="auth-name">Full name</label><input id="auth-name" value={fullName} onChange={e=>setFullName(e.target.value)} autoComplete="name" required placeholder="Enter your full name"/></>}
           <label htmlFor="auth-email">Email</label><input id="auth-email" type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="username" required placeholder="Enter your email"/>
@@ -216,7 +217,7 @@
         <div className="workspace-label">WORKSPACE</div>
         <nav>{nav.map(n=><button key={n.label} className={`nav-item ${page===n.label?'active':''}`} onClick={()=>{setPage(n.label);setMobileOpen(false)}}><n.icon size={18}/><span>{n.label}</span>{n.label==='Report analysis'&&<span className="nav-new">AI</span>}</button>)}</nav>
         <div className="sidebar-bottom">
-          <div className="help-card"><div className="help-icon"><ShieldCheck size={18}/></div><b>Your data, respected</b><p>Use fictional reports only. Records are stored by the demo server.</p><button onClick={()=>setNotice('Demo only: never upload real medical records or personal information.')}>Privacy details <ArrowUpRight size={13}/></button></div>
+          <div className="help-card"><div className="help-icon"><ShieldCheck size={18}/></div><b>Your data, respected</b><p>Use fictional reports only. Records are stored by the demo server.</p><button onClick={()=>setNotice('Demo only: never upload real medical records or personal information. The owner can review account activity, timestamps and fictional report categories; raw report contents are not shown in the activity panel.')}>Privacy details <ArrowUpRight size={13}/></button></div>
           <button className="nav-item" onClick={()=>setPage('Settings')}><Settings size={18}/> <span>Settings</span></button>
           <div style={{position:'relative'}}>
             {profileOpen && <div style={{position:'absolute',bottom:'100%',left:0,right:0,zIndex:50,background:'#171e32',border:'1px solid #343c55',borderRadius:12,padding:8,boxShadow:'0 8px 24px #0006'}}>

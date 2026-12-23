@@ -2,6 +2,7 @@
 package com.medimind.user;
 
 import com.medimind.config.JwtService;
+import com.medimind.admin.ActivityService;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -17,15 +18,17 @@ public class AuthController {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
+    private final ActivityService activity;
 
     public AuthController(
             UserRepository userRepository,
             PasswordEncoder passwordEncoder,
-            JwtService jwtService) {
+            JwtService jwtService, ActivityService activity) {
 
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
+        this.activity = activity;
     }
 
     // ==============================
@@ -75,6 +78,7 @@ public class AuthController {
         user.setPassword(passwordEncoder.encode(password));
 
         userRepository.save(user);
+        activity.record(email, "REGISTER", "SUCCESS", null);
 
         return ResponseEntity.status(201).body(
                 Map.of("message", "Registration successful"));
@@ -117,6 +121,7 @@ public class AuthController {
         // Generate JWT Token
 
         String token = jwtService.generateToken(user.getEmail());
+        activity.record(user.getEmail(), "LOGIN", "SUCCESS", null);
 
         return ResponseEntity.ok(
                 Map.of(

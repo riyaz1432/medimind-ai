@@ -31,9 +31,10 @@ public class SecurityConfig {
                     "/", "/index.html", "/assets/**", "/favicon.ico", "/sample-report.pdf", "/error",
                     "/api/health",
                     "/api/auth/register",
-                    "/api/auth/login"
+                    "/api/auth/login", "/admin.html", "/admin.css", "/admin.js", "/api/admin/login"
                 ).permitAll()
-                .anyRequest().authenticated()
+                .requestMatchers("/api/admin/**").hasAuthority("SCOPE_admin")
+                .anyRequest().hasAuthority("SCOPE_user")
             )
             .oauth2ResourceServer(oauth2 -> oauth2
                 .jwt(Customizer.withDefaults())
