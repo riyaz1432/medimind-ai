@@ -209,6 +209,11 @@
           <button type="submit" className="primary-btn" disabled={loginBusy}>{loginBusy?(registerMode?'Creating account...':'Signing in...'):(registerMode?'Create account':'Sign in')}</button>
         </form>
         <p style={{textAlign:'center',marginTop:20,fontSize:14}}>{registerMode?'Already have an account?':'New to MediMind?'} <button type="button" disabled={loginBusy} onClick={()=>switchAuth(!registerMode)} style={{background:'transparent',border:0,color:'#b8a8ff',cursor:'pointer',fontWeight:600}}>{registerMode?'Sign in':'Create account'}</button></p>
+        <p style={{ textAlign: 'center', marginTop: 20 }}>
+  <a href="/admin.html" style={{ color: '#b8a8ff' }}>
+    Administrator Sign in
+  </a>
+</p>
       </section>
     </div>
     return <div className="app-shell">
